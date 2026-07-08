@@ -4,7 +4,14 @@ const cors = require('cors');
 
 const app = express();
 
-app.use(cors());
+app.use(cors({
+  origin: [
+    'http://localhost:3000',
+    'https://nex-eventfrontend.vercel.app',
+    'https://nex-eventfrontend-dw7g.vercel.app'
+  ],
+  credentials: true
+}));
 app.use(express.json());
 
 // Routes
@@ -26,8 +33,8 @@ app.use('/api/feedback',    feedbackRoutes);
 
 app.get('/', (req, res) => res.json({ message: 'EventHub API Running ✅' }));
 
-const MONGO_URI = 'mongodb+srv://faridhajalal2003_db_user:mern12345@cluster0.lkttodk.mongodb.net/eventDB?retryWrites=true&w=majority';
-const PORT = 5000;
+const MONGO_URI = process.env.MONGO_URI || 'mongodb+srv://faridhajalal2003_db_user:mern12345@cluster0.lkttodk.mongodb.net/eventDB?retryWrites=true&w=majority';
+const PORT = process.env.PORT || 5000;
 
 mongoose.connect(MONGO_URI)
   .then(() => {
