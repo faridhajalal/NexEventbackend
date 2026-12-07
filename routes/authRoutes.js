@@ -4,6 +4,7 @@ const { signup, login, getProfile, updateProfile, makeAdmin } = require('../cont
 const authMiddleware = require('../middleware/authMiddleware');
 
 router.post('/signup', signup);
+router.post('/register', signup);
 router.post('/login', login);
 router.get('/profile', authMiddleware, getProfile);
 router.put('/profile', authMiddleware, updateProfile);
